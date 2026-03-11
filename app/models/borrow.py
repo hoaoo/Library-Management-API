@@ -1,4 +1,5 @@
 from sqlalchemy import Column, Integer, ForeignKey, DateTime, String
+from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from app.core.database import Base
 
@@ -13,3 +14,7 @@ class BorrowRecord(Base):
     due_date = Column(DateTime(timezone=True), nullable=False)
     return_date = Column(DateTime(timezone=True), nullable=True)
     status = Column(String(20), default="borrowed", nullable=False)
+
+    # Quan hệ ngược về user và book
+    user = relationship("User", back_populates="borrows")
+    book = relationship("Book", back_populates="borrows")
